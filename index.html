@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2V Delivery Flyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Oswald:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #2a1a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .flyer {
+    width: 750px;
+    min-height: 1050px;
+    position: relative;
+    overflow: hidden;
+    background: #3d2410;
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(0,0,0,0.08) 60px,
+        rgba(0,0,0,0.08) 62px
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 8px,
+        rgba(0,0,0,0.05) 8px,
+        rgba(0,0,0,0.05) 9px
+      ),
+      radial-gradient(ellipse at 50% 0%, #5c3520 0%, #2e1a09 60%);
+    border: 4px solid #8b6240;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8), inset 0 0 80px rgba(0,0,0,0.3);
+  }
+
+  /* Wood grain overlay */
+  .flyer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 30px 30px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* TOP LOGOS ROW */
+  .top-logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .lax-badge {
+    width: 150px;
+    height: 150px;
+  }
+
+  .b2v-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .lapraac-script {
+    font-family: 'Dancing Script', cursive;
+    color: #f5e6c8;
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    font-style: italic;
+    font-weight: 600;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  .b2v-logo-text {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 72px;
+    color: #fff;
+    text-shadow: 
+      3px 3px 0 #1a3a8a,
+      6px 6px 0 #0d1f4d,
+      0 0 20px rgba(30,60,160,0.4);
+    letter-spacing: 2px;
+    line-height: 1;
+    -webkit-text-stroke: 2px #1a3a8a;
+  }
+
+  .challenge-cup {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #f5e6c8;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+  }
+
+  .year-badge {
+    background: #1a3a8a;
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+
+  .shakeys-logo-wrap {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .shakeys-logo {
+    width: 100%;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c8a050, #f0c060, #c8a050, transparent);
+  }
+
+  /* MAIN HEADLINE */
+  .main-headline {
+    text-align: center;
+  }
+
+  .headline-top {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 52px;
+    color: #fff;
+    text-shadow: 
+      3px 3px 0 #1a3a8a,
+      6px 6px 0 #0d1f4d;
+    -webkit-text-stroke: 1.5px #1a3a8a;
+    letter-spacing: 1px;
+    line-height: 1;
+    display: block;
+  }
+
+  .headline-sub {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 38px;
+    color: #f5c842;
+    text-shadow: 
+      2px 2px 0 #8a6000,
+      4px 4px 0 #5a3f00;
+    -webkit-text-stroke: 1px #8a6000;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    display: block;
+  }
+
+  /* DATE BANNER */
+  .date-banner {
+    background: linear-gradient(135deg, #8b0000 0%, #cc0000 40%, #8b0000 100%);
+    border: 2px solid #ff4444;
+    border-radius: 8px;
+    padding: 10px 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    width: 100%;
+    text-align: center;
+  }
+
+  .date-text {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 36px;
+    color: #fff;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+  }
+
+  .date-text span {
+    color: #f5c842;
+  }
+
+  /* BODY COPY BOX */
+  .body-box {
+    background: rgba(0,0,0,0.45);
+    border: 2px solid #8b6240;
+    border-radius: 10px;
+    padding: 22px 28px;
+    width: 100%;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+  }
+
+  .body-intro {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #f5c842;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .body-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 17px;
+    color: #f0dfc0;
+    text-align: center;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+  }
+
+  .body-text strong {
+    color: #fff;
+    font-size: 18px;
+  }
+
+  /* STEP INSTRUCTION */
+  .steps-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .step {
+    flex: 1;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid #c8a050;
+    border-radius: 8px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .step-num {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 36px;
+    color: #1a3a8a;
+    text-shadow: 
+      2px 2px 0 #0d1f4d,
+      0 0 15px rgba(30,60,160,0.5);
+    -webkit-text-stroke: 1px #8aabff;
+    line-height: 1;
+  }
+
+  .step-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #f5c842;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 4px 0;
+  }
+
+  .step-desc {
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    color: #d0bfa0;
+    line-height: 1.4;
+  }
+
+  .step-desc a {
+    color: #7aadff;
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  /* QR SECTION */
+  .qr-section {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: rgba(0,0,0,0.45);
+    border: 2px solid #c8a050;
+    border-radius: 10px;
+    padding: 20px 28px;
+    width: 100%;
+  }
+
+  .qr-code {
+    width: 160px;
+    height: 160px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+
+  .qr-code img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .qr-info {
+    flex: 1;
+    text-align: left;
+  }
+
+  .qr-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #f5c842;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .qr-link {
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    color: #7aadff;
+    word-break: break-all;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .qr-sub {
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    color: #c0a880;
+    line-height: 1.5;
+  }
+
+  /* BOTTOM LOGOS */
+  .bottom-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    padding-top: 5px;
+  }
+
+  /* SVG Logos */
+  svg text { font-family: 'Black Han Sans', sans-serif; }
+
+  .snake-divider {
+    font-size: 28px;
+    color: #c8a050;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+<div class="flyer">
+  <div class="content">
+
+    <!-- TOP: LAX BADGE + B2V LOGO + SHAKEY'S -->
+    <div class="top-logos">
+
+      <!-- LAX Snake Logo -->
+      <img src="https://teamlax.github.io/pizza/B2V_Snake_logo.png" class="lax-badge" alt="LAX B2V Snake Logo" style="object-fit:contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.7));"/>
+
+      <!-- Center B2V Header -->
+      <div class="b2v-header">
+        <div class="lapraac-script" style="font-style:italic; font-size:20px; color:#f5e6c8; text-shadow:2px 2px 4px rgba(0,0,0,0.6); margin-bottom:4px;">Lapraac's</div>
+        <div class="year-badge">2026</div>
+        <div class="b2v-logo-text">B2V</div>
+        <div class="challenge-cup">Challenge Cup Relay</div>
+      </div>
+
+      <!-- Shakey's Logo -->
+      <div class="shakeys-logo-wrap">
+        <svg viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg" class="shakeys-logo">
+          <ellipse cx="90" cy="45" rx="86" ry="42" fill="#2a1a00" stroke="#c8a050" stroke-width="2"/>
+          <ellipse cx="90" cy="45" rx="80" ry="36" fill="#1a0e00" stroke="#8b6240" stroke-width="1"/>
+          <text x="90" y="22" font-size="9" fill="#c8a050" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="2">EST. 1954</text>
+          <text x="90" y="55" font-size="30" fill="#e8201a" text-anchor="middle" font-family="Impact, sans-serif" font-style="italic" font-weight="900">Shakey's</text>
+          <text x="90" y="70" font-size="9" fill="#c8a050" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="3">PIZZA PARLOR</text>
+        </svg>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- MAIN HEADLINE -->
+    <div class="main-headline">
+      <span class="headline-top">WE'RE OFFERING</span>
+      <span class="headline-top">DELIVERY!</span>
+      <span class="headline-sub" style="margin-top:6px;">Baker-to-Vegas Fundraiser</span>
+    </div>
+
+    <!-- DATE BANNER -->
+    <div class="date-banner">
+      <div class="date-text"><span>March 4</span> &nbsp;•&nbsp; 11AM – 10PM</div>
+    </div>
+
+    <!-- BODY COPY -->
+    <div class="body-box">
+      <div class="body-intro">Can't join us at Shakey's?</div>
+      <div class="body-text">
+        You can still support your favorite Baker-to-Vegas team!<br><br>
+        We're offering <strong>runner delivery</strong> — just place your order on <strong>shakeys.com</strong>, then use the QR code or link below to schedule one of our team members to bring it right to you.
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Order Online</div>
+        <div class="step-desc">Place your Shakey's order at<br><a href="https://shakeys.com">shakeys.com</a></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Schedule Delivery</div>
+        <div class="step-desc">Use the QR code or link below to schedule your runner pickup</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">We Bring It!</div>
+        <div class="step-desc">A LAX B2V team member delivers your order to you</div>
+      </div>
+    </div>
+
+    <!-- QR CODE SECTION -->
+    <div class="qr-section">
+      <div class="qr-code">
+        <!-- QR code via Google Charts API -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=144x144&data=https://teamlax.github.io/pizza/&color=000000&bgcolor=ffffff&margin=2" alt="QR Code" width="144" height="144" onerror="this.style.display='none'; this.nextSibling.style.display='flex'"/>
+        <canvas id="qrCanvas" width="144" height="144" style="display:none;"></canvas>
+      </div>
+      <div class="qr-info">
+        <div class="qr-label">📲 Schedule Your Delivery</div>
+        <a class="qr-link" href="https://teamlax.github.io/pizza/">teamlax.github.io/pizza/</a>
+        <div class="qr-sub">Scan the QR code or visit the link above to schedule your delivery from an LAX B2V team member.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BOTTOM ADDRESS -->
+    <div style="text-align:center;">
+      <div style="font-family:'Roboto',sans-serif; font-size:16px; color:#c8a050; letter-spacing:1px; font-weight:700;">Shakey's Pizza Parlor</div>
+      <div style="font-family:'Roboto',sans-serif; font-size:15px; color:#f0dfc0;">935 W Arbor Vitae St, Inglewood, CA 90301</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Fallback QR generator if external image fails
+(function() {
+  // Try to draw a simple QR placeholder if image fails
+  const img = document.querySelector('.qr-code img');
+  const canvas = document.getElementById('qrCanvas');
+  
+  img.onload = function() {
+    // Image loaded fine
+  };
+  
+  img.onerror = function() {
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, 144, 144);
+    ctx.fillStyle = '#333';
+    ctx.font = '11px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('teamlax.github.io', 72, 70);
+    ctx.fillText('/pizza/', 72, 85);
+    // Draw QR-like corners
+    [[4,4],[4,108],[108,4]].forEach(([x,y]) => {
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(x, y, 32, 32);
+      ctx.fillStyle = '#000';
+      ctx.fillRect(x+8, y+8, 16, 16);
+    });
+  };
+})();
+</script>
+
+</body>
+</html>
